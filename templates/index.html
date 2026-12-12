@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GradeCalc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #33333340;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4f46e5;
+        }
+
+        p {
+            color: #555;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .result {
+            background: #eef2ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>GradeCalc</h1>
+    <p style="text-align:center;">Student Result Analyzer</p>
+
+    <form method="POST">
+
+        {% for i in range(1, 6) %}
+            <label>Subject {{ i }} Marks:</label>
+            <input type="number" name="subject{{ i }}"
+                   min="0" max="100" required>
+        {% endfor %}
+
+        <button type="submit">Calculate Result</button>
+
+    </form>
+
+    {% if error %}
+        <h3 class="error">{{ error }}</h3>
+    {% endif %}
+
+    {% if result %}
+        <div class="result">
+            <h2>Student Result</h2>
+            <p>Total: {{ result.total }} / 500</p>
+            <p>Percentage: {{ result.percentage }}%</p>
+            <p>Grade: {{ result.grade }}</p>
+            <p>Status: {{ result.status }}</p>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
