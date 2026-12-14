@@ -16,7 +16,7 @@ def home():
             ]
 
             if any(mark < 0 or mark > 100 for mark in marks):
-                error = "Marks should be between 0 and 100."
+                error = "Marks must be between 0 and 100."
             else:
                 total = sum(marks)
                 percentage = total / 5
