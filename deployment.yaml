@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gradecalc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gradecalc
+  template:
+    metadata:
+      labels:
+        app: gradecalc
+    spec:
+      containers:
+      - name: gradecalc
+        image: aisirim/gradecalc:1.0
+        ports:
+        - containerPort: 5001
